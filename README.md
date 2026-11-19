@@ -1,4 +1,4 @@
-# 🎬 SentimentScope
+# SentimentScope
 
 <div align="center">
 
@@ -19,7 +19,7 @@
 
 ---
 
-## 📋 Overview
+## Overview
 
 SentimentScope is an end-to-end natural language processing pipeline that trains a custom Transformer encoder — built entirely from first principles using PyTorch — to classify movie reviews as **positive** or **negative**. The system uses the `bert-base-uncased` tokenizer from Hugging Face for robust subword tokenization, and delivers a production-ready inference API through the `SentimentAnalyzer` class.
 
@@ -37,7 +37,7 @@ The project covers the complete machine learning lifecycle:
 
 ---
 
-## 📊 Results
+## Results
 
 ### Baseline Training (3 Epochs)
 
@@ -76,7 +76,7 @@ An extended training run targeting > 90% accuracy was conducted with a cosine an
 
 ---
 
-## 🏗 Architecture
+## Architecture
 
 ### Model Configuration
 
@@ -117,46 +117,46 @@ After 4 stacked blocks, **mean pooling** across the sequence dimension produces 
 
 ```mermaid
 flowchart TD
-    A([🗂️ Raw IMDB Dataset\n50,000 Movie Reviews]) --> B[Load Dataset\nload_dataset&#40;&#41;]
-    B --> C[Convert to Pandas DataFrame\nReview + Label columns]
-    C --> D[EDA & Visualisation\nLength distributions, class balance]
-    D --> E{Train / Test Split}
-    E -->|25,000 reviews| F[Training Partition]
-    E -->|25,000 reviews| G[Test Partition]
-    F --> H{Train / Val Split}
-    H -->|22,500 samples| I[Train Set]
-    H -->|2,500 samples| J[Validation Set]
+    A(["🗂️ Raw IMDB Dataset<br/>50,000 Movie Reviews"]) --> B["Load Dataset<br/>load_dataset()"]
+    B --> C["Convert to Pandas DataFrame<br/>Review + Label columns"]
+    C --> D["EDA #amp; Visualisation<br/>Length distributions, class balance"]
+    D --> E{"Train / Test Split"}
+    E -->|25,000 reviews| F["Training Partition"]
+    E -->|25,000 reviews| G["Test Partition"]
+    F --> H{"Train / Val Split"}
+    H -->|22,500 samples| I["Train Set"]
+    H -->|2,500 samples| J["Validation Set"]
 
-    I --> K[bert-base-uncased Tokenizer\nSubword tokenisation\nPad / Truncate → 128 tokens]
+    I --> K["bert-base-uncased Tokenizer<br/>Subword tokenisation<br/>Pad / Truncate → 128 tokens"]
     J --> K
     G --> K
 
-    K --> L[IMDBDataset\nPyTorch Custom Dataset]
-    L --> M[DataLoader\nBatch=32, Shuffle=True for Train]
+    K --> L["IMDBDataset<br/>PyTorch Custom Dataset"]
+    L --> M["DataLoader<br/>Batch=32, Shuffle=True for Train"]
 
-    M --> N[🧠 Transformer Encoder\n4 Blocks · 4 Heads · d=128]
-    N --> O[Token Embeddings\n+ Positional Embeddings]
-    O --> P[Multi-Head Self-Attention]
-    P --> Q[Residual + LayerNorm]
-    Q --> R[Feed-Forward Network]
-    R --> S[Residual + LayerNorm]
+    M --> N["🧠 Transformer Encoder<br/>4 Blocks · 4 Heads · d=128"]
+    N --> O["Token Embeddings<br/>+ Positional Embeddings"]
+    O --> P["Multi-Head Self-Attention"]
+    P --> Q["Residual + LayerNorm"]
+    Q --> R["Feed-Forward Network"]
+    R --> S["Residual + LayerNorm"]
     S -->|×4 blocks| P
 
-    S --> T[Mean Pooling\nSequence → Single Vector]
-    T --> U[Linear Classification Head\n128 → 2 logits]
-    U --> V[Cross-Entropy Loss]
-    V --> W[Adam Optimizer\nBackpropagation]
+    S --> T["Mean Pooling<br/>Sequence → Single Vector"]
+    T --> U["Linear Classification Head<br/>128 → 2 logits"]
+    U --> V["Cross-Entropy Loss"]
+    V --> W["Adam Optimizer<br/>Backpropagation"]
     W -->|Update weights| N
 
-    J --> X[evaluate_accuracy&#40;&#41;\nValidation Loop]
-    X --> Y{Val Accuracy\nImproving?}
-    Y -->|Yes| Z[💾 Save Checkpoint\nWeights + Config]
-    Y -->|No| AA[Continue Training]
+    J --> X["evaluate_accuracy()<br/>Validation Loop"]
+    X --> Y{"Val Accuracy<br/>Improving?"}
+    Y -->|Yes| Z["💾 Save Checkpoint<br/>Weights + Config"]
+    Y -->|No| AA["Continue Training"]
     AA --> N
 
-    Z --> AB[SentimentAnalyzer\nInference Class]
-    G --> AC[Final Test Evaluation\nTest Accuracy: 76.74%]
-    AB --> AD([🚀 Deployed Inference API\npredict&#40;&#41; · predict_single&#40;&#41;])
+    Z --> AB["SentimentAnalyzer<br/>Inference Class"]
+    G --> AC["Final Test Evaluation<br/>Test Accuracy: 76.74%"]
+    AB --> AD([" Deployed Inference API<br/>predict() · predict_single()"])
 
     %% ── Data source & output endpoints ──
     style A  fill:#6A0DAD,color:#fff,stroke:#4B0082,stroke-width:2px
@@ -213,7 +213,7 @@ flowchart TD
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -267,7 +267,7 @@ sentimentscope/
 
 ---
 
-## 💻 Usage
+## Usage
 
 ### Training the Model
 
@@ -330,7 +330,7 @@ print(f"Prediction: {single['label']} ({single['confidence']})")
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 sentimentscope/
@@ -353,7 +353,7 @@ sentimentscope/
 
 ---
 
-## 🔬 Methodology
+## Methodology
 
 ### Data Preparation
 
@@ -376,7 +376,7 @@ Model weights and configuration are saved using PyTorch's `state_dict` mechanism
 
 ---
 
-## 📈 Performance Analysis
+## Performance Analysis
 
 | Configuration              | Val Accuracy (Best) | Test Accuracy |
 |----------------------------|--------------------:|--------------:|
@@ -392,7 +392,7 @@ The standout run confirmed a performance plateau characteristic of small from-sc
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Please follow these steps:
 
@@ -404,7 +404,7 @@ Contributions are welcome! Please follow these steps:
 
 ---
 
-## 📚 References
+## References
 
 1. Udacity. (n.d.). *AI Programming with Python Nanodegree*. Udacity, Inc. https://www.udacity.com/course/ai-programming-python-nanodegree--nd089
 
@@ -420,7 +420,7 @@ Contributions are welcome! Please follow these steps:
 
 ---
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
 
@@ -428,7 +428,7 @@ This project is licensed under the MIT License — see the [LICENSE](LICENSE) fi
 
 <div align="center">
 
-Made with ❤️ as part of the **Udacity AI Programming with Python Nanodegree**
+Made with as part of the **Udacity AI Programming with Python Nanodegree**
 
 ⭐ Star this repo if you found it helpful!
 
