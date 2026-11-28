@@ -1,4 +1,4 @@
-# SentimentScope
+# NLP Sentiment Transformer
 
 <div align="center">
 
@@ -225,8 +225,8 @@ flowchart TD
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/your-username/sentimentscope.git
-cd sentimentscope
+git clone https://github.com/eaamankwah/nlp-sentiment-transformer.git
+cd nlp-sentiment-transformer
 
 # 2. Create and activate a virtual environment
 python -m venv venv
@@ -333,22 +333,20 @@ print(f"Prediction: {single['label']} ({single['confidence']})")
 ## Project Structure
 
 ```
-sentimentscope/
-│
-├── SentimentScope_final.ipynb   # Main project notebook (training + inference)
-├── README.md                    # This file
-├── requirements.txt             # Python dependencies
-│
-├── aclIMDB/                     # Dataset directory (not tracked in git)
-│   ├── train/
-│   └── test/
-│
-├── checkpoints/                 # Saved model weights (generated at runtime)
-│   └── demogpt_sentiment/
-│       ├── model_weights.pt
-│       └── config.json
-│
-└── outputs/                     # Training logs and evaluation artifacts
+nlp-sentiment-transformer/
+├── notebooks/
+│   └── SentimentScope.ipynb/html          # Add your completed notebook here if available
+├── outputs/
+│   └── imdb_sentiment.png
+├── reports/
+│   └── SentimentScope_Report_final.pdf
+├── src/
+│   └── sentiment_transformer.py            # sentiment transformer script
+├── .gitignore                              # Ignore .DS_Store, __pycache__/, aclIMDB/, checkpoints/, venv/
+├── LICENSE                                 # Add MIT License text
+├── README.md                               # Sync Project Structure, clone URL, and file paths
+└── requirements.txt                        # torch, transformers, datasets, pandas, numpy, matplotlib, seaborn, tqdm
+
 ```
 
 ---
@@ -391,6 +389,11 @@ The standout run confirmed a performance plateau characteristic of small from-sc
 - **Label smoothing** to reduce overconfidence
 
 ---
+
+## Project Report Link
+
+A full write-up of the methodology, results framing and business value is available in [NLP Sentiment Transformer Report](reports/SentimentScope_Report_final.pdf).
+
 
 ## Contributing
 
